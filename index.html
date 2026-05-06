@@ -254,6 +254,60 @@
       line-height: 1.55;
     }
 
+    /* Shot with visual thumbnail (Vanilla section) */
+    .shot.has-thumb {
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+      gap: 0;
+    }
+    .shot.has-thumb .shot-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(0,0,0,0.08), transparent 55%),
+        linear-gradient(180deg, #fafaf7 0%, #ededea 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .shot.has-thumb .shot-thumb img {
+      display: block;
+      max-width: 70%;
+      max-height: 92%;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+    .shot.has-thumb .shot-body {
+      padding: 18px 22px 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    /* Per-shot framing simulations */
+    .thumb-front img { transform: scale(0.95); }
+    .thumb-angle img { transform: perspective(900px) rotateY(-24deg) scale(1.02); }
+    .thumb-top  img { transform: scale(2.6); transform-origin: 50% 18%; }
+    .thumb-back img { transform: rotateY(180deg) scale(0.95); filter: brightness(0.96) saturate(0.85); }
+    .thumb-macro img { transform: scale(3.6); transform-origin: 50% 52%; }
+    .shot-thumb::after {
+      content: "VISUAL REF";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      background: rgba(255,255,255,0.92);
+      color: var(--ink);
+      padding: 4px 8px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
     /* Per-flavor block */
     .flavor-block {
       margin-top: 48px;
@@ -458,12 +512,43 @@
             <div class="sub">File naming: <code>helado_vanilla_01.png</code> → <code>helado_vanilla_05.png</code></div>
           </div>
         </div>
+        <p style="margin:0 0 18px;font-size:13px;color:var(--muted)">Visual references below show approximate framing for each shot. They are simulations on the existing packshot — the photographer should reproduce the framing with a real product on a studio set.</p>
         <div class="deliverable-grid">
-          <div class="shot"><div class="index"><span>Shot</span>01</div><div><h4>Front-facing hero</h4><p>Straight-on, eye level, label centered. Logo and "3× THE PROTEIN" badge fully readable.</p></div></div>
-          <div class="shot"><div class="index"><span>Shot</span>02</div><div><h4>Three-quarter angle</h4><p>30° rotation showing front label and side profile of tub. Even fill light, soft shadow.</p></div></div>
-          <div class="shot"><div class="index"><span>Shot</span>03</div><div><h4>Top-down lid</h4><p>Overhead view of the lid. Checkered band fully visible, no perspective distortion.</p></div></div>
-          <div class="shot"><div class="index"><span>Shot</span>04</div><div><h4>Back panel</h4><p>Nutritional information and ingredients side, shot at 90°. All copy must be sharp and legible.</p></div></div>
-          <div class="shot"><div class="index"><span>Shot</span>05</div><div><h4>Macro detail</h4><p>Close-up crop on the HELADO wordmark and yellow checker pattern, for use in collateral.</p></div></div>
+          <div class="shot has-thumb">
+            <div class="shot-thumb thumb-front"><img src="images/vanilla.png" alt="Front-facing hero framing reference" /></div>
+            <div class="shot-body">
+              <div class="index"><span>Shot</span>01</div>
+              <div><h4>Front-facing hero</h4><p>Straight-on, eye level, label centered. Logo and "3× THE PROTEIN" badge fully readable.</p></div>
+            </div>
+          </div>
+          <div class="shot has-thumb">
+            <div class="shot-thumb thumb-angle"><img src="images/vanilla.png" alt="Three-quarter angle framing reference" /></div>
+            <div class="shot-body">
+              <div class="index"><span>Shot</span>02</div>
+              <div><h4>Three-quarter angle</h4><p>30° rotation showing front label and side profile of tub. Even fill light, soft shadow.</p></div>
+            </div>
+          </div>
+          <div class="shot has-thumb">
+            <div class="shot-thumb thumb-top"><img src="images/vanilla.png" alt="Top-down lid framing reference" /></div>
+            <div class="shot-body">
+              <div class="index"><span>Shot</span>03</div>
+              <div><h4>Top-down lid</h4><p>Overhead view of the lid. Checkered band fully visible, no perspective distortion.</p></div>
+            </div>
+          </div>
+          <div class="shot has-thumb">
+            <div class="shot-thumb thumb-back"><img src="images/vanilla.png" alt="Back panel framing reference" /></div>
+            <div class="shot-body">
+              <div class="index"><span>Shot</span>04</div>
+              <div><h4>Back panel</h4><p>Nutritional information and ingredients side, shot at 90°. All copy must be sharp and legible.</p></div>
+            </div>
+          </div>
+          <div class="shot has-thumb">
+            <div class="shot-thumb thumb-macro"><img src="images/vanilla.png" alt="Macro detail framing reference" /></div>
+            <div class="shot-body">
+              <div class="index"><span>Shot</span>05</div>
+              <div><h4>Macro detail</h4><p>Close-up crop on the HELADO wordmark and yellow checker pattern, for use in collateral.</p></div>
+            </div>
+          </div>
         </div>
       </div>
 
