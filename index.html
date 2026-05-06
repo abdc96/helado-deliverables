@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HELADO — Photography Deliverables Brief</title>
+  <meta name="description" content="Photography deliverables brief for HELADO ice cream — product, group and lifestyle shots." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --yellow: #ffc629;
+      --cyan: #2bb6d6;
+      --ink: #111111;
+      --ink-2: #3a3a3a;
+      --muted: #6b6b6b;
+      --line: #e6e6e6;
+      --bg: #fafaf7;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    /* Top bar */
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .topbar .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .topbar .meta { color: var(--muted); font-weight: 500; letter-spacing: 0.02em; text-transform: none; }
+
+    /* Hero */
+    .hero { padding: 80px 0 48px; }
+    .hero .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+    .hero h1 {
+      font-family: "Fraunces", "Times New Roman", serif;
+      font-weight: 900;
+      font-size: clamp(48px, 8vw, 96px);
+      line-height: 0.95;
+      margin: 24px 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .hero .lead {
+      font-size: 18px;
+      color: var(--ink-2);
+      max-width: 680px;
+      margin: 0 0 32px;
+    }
+
+    /* Summary cards */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 32px 0 0;
+    }
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .summary-card .num {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .summary-card .label {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+    .summary-card.total { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .summary-card.total .label { color: #bdbdbd; }
+
+    /* References block */
+    .references {
+      padding: 64px 0;
+      border-top: 1px solid var(--line);
+      margin-top: 64px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .section-head .num-tag {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .section-head h2 {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      margin: 8px 0 0;
+    }
+    .section-head .desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .ref-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ref-card .img-wrap {
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(180deg, #fafaf7 0%, #f1f0eb 100%);
+    }
+    .ref-card img { max-width: 100%; max-height: 100%; height: auto; display: block; }
+    .ref-card .body {
+      padding: 20px 24px 24px;
+      border-top: 1px solid var(--line);
+    }
+    .ref-card .sku {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ref-card .name {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    .ref-card .meta {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Deliverable sections */
+    .section { padding: 80px 0; border-top: 1px solid var(--line); }
+    .deliverable-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .deliverable-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .shot {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .shot .index {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1;
+      width: 40px;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+    .shot .index span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-family: "Inter", sans-serif;
+    }
+    .shot h4 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+    }
+    .shot p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Per-flavor block */
+    .flavor-block {
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px dashed var(--line);
+    }
+    .flavor-block:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+    .flavor-head {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .flavor-head img {
+      width: 88px;
+      height: 110px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .flavor-head .ftxt h3 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: -0.01em;
+    }
+    .flavor-head .ftxt .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-left: 12px;
+      vertical-align: middle;
+    }
+
+    /* Specs section */
+    .specs {
+      padding: 80px 0 48px;
+      border-top: 1px solid var(--line);
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .spec {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .spec h4 {
+      margin: 0 0 12px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .spec ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+    .spec li { margin-bottom: 6px; }
+    .spec code {
+      background: #f0eee8;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 0 64px;
+      border-top: 1px solid var(--line);
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .summary { grid-template-columns: repeat(2, 1fr); }
+      .ref-grid { grid-template-columns: 1fr; }
+      .deliverable-grid, .deliverable-grid.cols-3 { grid-template-columns: 1fr; }
+      .spec-grid { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 32px; }
+      .container { padding: 0 20px; }
+      .flavor-head { gap: 16px; }
+      .flavor-head img { width: 64px; height: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div><span class="dot"></span>HELADO &middot; Photography Brief</div>
+      <div class="meta">v1.0 &middot; 2026</div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">Image Deliverables</span>
+      <h1>Photography <em>Brief</em><br/>for HELADO.</h1>
+      <p class="lead">
+        This document outlines every image deliverable required for the HELADO ice cream line.
+        Three SKUs, three categories of shots, twenty-five final files. Use the references below as
+        the source of truth for product appearance, brand colors, and label readability.
+      </p>
+
+      <div class="summary">
+        <div class="summary-card">
+          <div class="num">15</div>
+          <div class="label">Product PNGs<br/>(5 per flavor)</div>
+        </div>
+        <div class="summary-card">
+          <div class="num">5</div>
+          <div class="label">Group<br/>Compositions</div>
+        </div>
+        <div class="summary-card">
+          <div class="num">5</div>
+          <div class="label">Lifestyle<br/>Scenes</div>
+        </div>
+        <div class="summary-card total">
+          <div class="num">25</div>
+          <div class="label">Total final<br/>deliverables</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- REFERENCES -->
+  <section class="references">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="num-tag">00 — References</div>
+          <h2>Product line.</h2>
+        </div>
+        <p class="desc">Three flavors must be captured. Match the existing pack design, label hierarchy, and brand color story shown below.</p>
+      </div>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <div class="img-wrap"><img src="images/vanilla.png" alt="HELADO Vanilla Bean Dream tub" /></div>
+          <div class="body">
+            <div class="sku">SKU 01</div>
+            <div class="name">Vanilla Bean Dream</div>
+            <div class="meta">120 mL &middot; 1 serve &middot; 7g+ protein</div>
+          </div>
+        </div>
+        <div class="ref-card">
+          <div class="img-wrap"><img src="images/chocolate.png" alt="HELADO Chocolate Fix tub" /></div>
+          <div class="body">
+            <div class="sku">SKU 02</div>
+            <div class="name">Chocolate Fix</div>
+            <div class="meta">120 mL &middot; 1 serve &middot; 7g+ protein</div>
+          </div>
+        </div>
+        <div class="ref-card">
+          <div class="img-wrap"><img src="images/caramel.png" alt="HELADO Caramel Cookie Smash tub" /></div>
+          <div class="body">
+            <div class="sku">SKU 03</div>
+            <div class="name">Caramel Cookie Smash</div>
+            <div class="meta">120 mL &middot; 1 serve &middot; 7g+ protein</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01: PRODUCT PNG -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="num-tag">01 — Product Photography</div>
+          <h2>Product PNGs.</h2>
+        </div>
+        <p class="desc">5 shots per flavor, 15 files total. Studio lit, white seamless, delivered as PNG with transparent background.</p>
+      </div>
+
+      <!-- Vanilla -->
+      <div class="flavor-block">
+        <div class="flavor-head">
+          <img src="images/vanilla.png" alt="" />
+          <div class="ftxt">
+            <h3>Vanilla Bean Dream <span class="pill">5 PNGs</span></h3>
+            <div class="sub">File naming: <code>helado_vanilla_01.png</code> → <code>helado_vanilla_05.png</code></div>
+          </div>
+        </div>
+        <div class="deliverable-grid">
+          <div class="shot"><div class="index"><span>Shot</span>01</div><div><h4>Front-facing hero</h4><p>Straight-on, eye level, label centered. Logo and "3× THE PROTEIN" badge fully readable.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>02</div><div><h4>Three-quarter angle</h4><p>30° rotation showing front label and side profile of tub. Even fill light, soft shadow.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>03</div><div><h4>Top-down lid</h4><p>Overhead view of the lid. Checkered band fully visible, no perspective distortion.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>04</div><div><h4>Back panel</h4><p>Nutritional information and ingredients side, shot at 90°. All copy must be sharp and legible.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>05</div><div><h4>Macro detail</h4><p>Close-up crop on the HELADO wordmark and yellow checker pattern, for use in collateral.</p></div></div>
+        </div>
+      </div>
+
+      <!-- Chocolate -->
+      <div class="flavor-block">
+        <div class="flavor-head">
+          <img src="images/chocolate.png" alt="" />
+          <div class="ftxt">
+            <h3>Chocolate Fix <span class="pill">5 PNGs</span></h3>
+            <div class="sub">File naming: <code>helado_chocolate_01.png</code> → <code>helado_chocolate_05.png</code></div>
+          </div>
+        </div>
+        <div class="deliverable-grid">
+          <div class="shot"><div class="index"><span>Shot</span>01</div><div><h4>Front-facing hero</h4><p>Straight-on, eye level, label centered. Logo and "3× THE PROTEIN" badge fully readable.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>02</div><div><h4>Three-quarter angle</h4><p>30° rotation showing front label and side profile of tub. Even fill light, soft shadow.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>03</div><div><h4>Top-down lid</h4><p>Overhead view of the lid. Checkered band fully visible, no perspective distortion.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>04</div><div><h4>Back panel</h4><p>Nutritional information and ingredients side, shot at 90°. All copy must be sharp and legible.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>05</div><div><h4>Macro detail</h4><p>Close-up crop on the HELADO wordmark and yellow checker pattern, for use in collateral.</p></div></div>
+        </div>
+      </div>
+
+      <!-- Caramel -->
+      <div class="flavor-block">
+        <div class="flavor-head">
+          <img src="images/caramel.png" alt="" />
+          <div class="ftxt">
+            <h3>Caramel Cookie Smash <span class="pill">5 PNGs</span></h3>
+            <div class="sub">File naming: <code>helado_caramel_01.png</code> → <code>helado_caramel_05.png</code></div>
+          </div>
+        </div>
+        <div class="deliverable-grid">
+          <div class="shot"><div class="index"><span>Shot</span>01</div><div><h4>Front-facing hero</h4><p>Straight-on, eye level, label centered. Logo and "3× THE PROTEIN" badge fully readable.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>02</div><div><h4>Three-quarter angle</h4><p>30° rotation showing front label and side profile of tub. Even fill light, soft shadow.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>03</div><div><h4>Top-down lid</h4><p>Overhead view of the lid. Checkered band fully visible, no perspective distortion.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>04</div><div><h4>Back panel</h4><p>Nutritional information and ingredients side, shot at 90°. All copy must be sharp and legible.</p></div></div>
+          <div class="shot"><div class="index"><span>Shot</span>05</div><div><h4>Macro detail</h4><p>Close-up crop on the HELADO wordmark and yellow checker pattern, for use in collateral.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: GROUP -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="num-tag">02 — Group Compositions</div>
+          <h2>The full line, together.</h2>
+        </div>
+        <p class="desc">5 shots featuring all three flavors. Use the same lighting setup and camera distance for visual consistency.</p>
+      </div>
+      <div class="deliverable-grid cols-3">
+        <div class="shot"><div class="index"><span>Group</span>01</div><div><h4>Trio lineup</h4><p>All three flavors front-facing, evenly spaced, identical eye level. Vanilla &middot; Chocolate &middot; Caramel left to right.</p></div></div>
+        <div class="shot"><div class="index"><span>Group</span>02</div><div><h4>Stacked tower</h4><p>Three tubs stacked vertically. Cleaned-up edges, soft shadow grounding the stack.</p></div></div>
+        <div class="shot"><div class="index"><span>Group</span>03</div><div><h4>Top-down flat lay</h4><p>All three lids overhead, equilateral triangle composition. Negative space for copy overlay.</p></div></div>
+        <div class="shot"><div class="index"><span>Group</span>04</div><div><h4>3/4 hero group</h4><p>Front tub centered, two flanking at 45° behind. Dynamic, editorial-style framing.</p></div></div>
+        <div class="shot"><div class="index"><span>Group</span>05</div><div><h4>Selective focus</h4><p>One tub sharp in foreground (rotate per delivery), other two soft in background. f/2.8 feel.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: LIFESTYLE -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="num-tag">03 — Lifestyle</div>
+          <h2>HELADO in the wild.</h2>
+        </div>
+        <p class="desc">5 in-context scenes. Real environments, natural light preferred. Lean into the high-protein, indulgent positioning.</p>
+      </div>
+      <div class="deliverable-grid cols-3">
+        <div class="shot"><div class="index"><span>Life</span>01</div><div><h4>Hands-on moment</h4><p>Model hands holding an open tub, spoon mid-scoop. Casual kitchen or sofa setting, warm natural light.</p></div></div>
+        <div class="shot"><div class="index"><span>Life</span>02</div><div><h4>Eating, in person</h4><p>Talent enjoying a spoonful, candid expression. Background lightly defocused, brand-color-friendly wardrobe.</p></div></div>
+        <div class="shot"><div class="index"><span>Life</span>03</div><div><h4>Freezer in-context</h4><p>Open freezer door, HELADO tubs visible among other groceries. Cool tones, slight condensation on packaging.</p></div></div>
+        <div class="shot"><div class="index"><span>Life</span>04</div><div><h4>Tabletop styling</h4><p>Coffee table or kitchen counter. Spoon, linen napkin, soft natural light. Aspirational but attainable.</p></div></div>
+        <div class="shot"><div class="index"><span>Life</span>05</div><div><h4>Post-workout</h4><p>Tub paired with workout context — gym bag, yoga mat, towel. Reinforces "more protein, amazingly indulgent" positioning.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SPECS -->
+  <section class="specs">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="num-tag">04 — Technical specs</div>
+          <h2>Delivery requirements.</h2>
+        </div>
+        <p class="desc">Apply across every deliverable unless otherwise noted on a specific shot.</p>
+      </div>
+      <div class="spec-grid">
+        <div class="spec">
+          <h4>Format</h4>
+          <ul>
+            <li>Product shots: <code>PNG</code>, transparent background</li>
+            <li>Group + Lifestyle: <code>JPG</code>, sRGB, quality 90+</li>
+            <li>Source <code>RAW</code> / <code>PSD</code> archived for retouch</li>
+          </ul>
+        </div>
+        <div class="spec">
+          <h4>Resolution</h4>
+          <ul>
+            <li>Minimum <code>3000 px</code> on the long edge</li>
+            <li>300 dpi, ready for print and web</li>
+            <li>16-bit color depth on master files</li>
+          </ul>
+        </div>
+        <div class="spec">
+          <h4>Naming</h4>
+          <ul>
+            <li><code>helado_{flavor}_{NN}.png</code> for product</li>
+            <li><code>helado_group_{NN}.jpg</code> for group</li>
+            <li><code>helado_life_{NN}.jpg</code> for lifestyle</li>
+          </ul>
+        </div>
+        <div class="spec">
+          <h4>Color &amp; light</h4>
+          <ul>
+            <li>Match brand yellow <code>#FFC629</code></li>
+            <li>Match brand cyan <code>#2BB6D6</code></li>
+            <li>Neutral white balance, no warm tint on product</li>
+          </ul>
+        </div>
+        <div class="spec">
+          <h4>Retouch</h4>
+          <ul>
+            <li>Clean dust, fingerprints, label scuffs</li>
+            <li>Preserve checker pattern alignment</li>
+            <li>Soft contact shadow on product PNGs</li>
+          </ul>
+        </div>
+        <div class="spec">
+          <h4>Delivery</h4>
+          <ul>
+            <li>Folder per section, named as above</li>
+            <li>Shared via WeTransfer or Drive link</li>
+            <li>First proofs within 5 business days of shoot</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <div>HELADO &middot; Photography Deliverables Brief &middot; v1.0</div>
+      <div>Questions? Reply to the brief email.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
